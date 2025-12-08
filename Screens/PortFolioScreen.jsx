@@ -13,11 +13,11 @@ export default function PortFolioScreen() {
   return (
    <SafeAreaView style={{ flex: 1, backgroundColor: "#fff" }}>
     
-    <ScrollView style={{ flex: 1, backgroundColor: "#fff" }} contentContainerStyle={{ paddingBottom: 40 }}>
+    <ScrollView style={{ flex: 1, backgroundColor: "#fff" }} contentContainerStyle={{ paddingBottom: 120 }}>
       
       {/* Top Card */}
       <View style={styles.topCard}>
-        <Image source={require("../assets/goldBar.png")} style={styles.goldImage} />
+        <Image source={require("../assets/GoldBar.png")} style={styles.goldImage} />
         <View style={{ flex: 1 }}>
           <Text style={styles.topTitle}>Your Gold</Text>
           <Text style={styles.goldWeight}>1.34 kg</Text>
@@ -33,7 +33,7 @@ export default function PortFolioScreen() {
           <View style={styles.leftBox}>
             <Text style={[styles.metalName, { color: item.color }]}>{item.metal}</Text>
             <Image
-              source={require("../assets/goldBar.png")}
+              source={require("../assets/GoldBar.png")}
               style={styles.smallIcon}
             />
           </View>

@@ -1,10 +1,12 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
+import { Text, View, TouchableOpacity, Image } from 'react-native';
 import HomeScreen from "../Screens/HomeScreen.jsx";
-import Schemes from "../Screens/SchemesScreen.jsx";
+import SchemesScreen from "../Screens/SchemesScreen.jsx";
 import PortfolioScreen from "../Screens/PortFolioScreen.jsx";
 import ProfileScreen from "../Screens/ProfileScreen.jsx";
 import ShopScreen from "../Screens/Shop.jsx";
+import CurvedBottomBar from "../navigation/Curvedbottombar.jsx";
+// import GoldShopScreen from "../Screens/GoldShopScreen.jsx";
 
 const Tab = createBottomTabNavigator();
 
@@ -12,21 +14,24 @@ const CustomTabBarButton = ({ children, onPress }) => {
   return (
     <TouchableOpacity
       style={{
-        top: -30,
+        top: -50,
         justifyContent: 'center',
         alignItems: 'center',
-        ...styles.shadow
       }}
       onPress={onPress}
     >
-      <View
-        style={{
-          width: 70,
-          height: 70,
-          borderRadius: 35,
-          backgroundColor: '#e32f45'
-        }}
-      >
+    <View
+  style={{
+    width: 75,
+    height: 75,
+    borderRadius: 50,
+    backgroundColor: "#ffffff",
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: "grey",
+    elevation: 5,
+  }}
+>
         {children}
       </View>
     </TouchableOpacity>
@@ -39,17 +44,17 @@ const Tabs = () => {
       screenOptions={{
         headerShown: false,
         tabBarShowLabel: false,
+
+        // REMOVE DEFAULT BACKGROUND
         tabBarStyle: {
           position: 'absolute',
-          bottom: 25,
-          left: 20,
-          right: 20,
+          backgroundColor: 'transparent',
           elevation: 0,
-          backgroundColor: '#ffffff',
-          borderRadius: 15,
-          height: 90,
-          ...styles.shadow
+          borderTopWidth: 0,
         },
+
+        // ADD CURVED SVG BACKGROUND
+        tabBarBackground: () => <CurvedBottomBar />,
       }}
     >
       {/* HOME */}
@@ -58,122 +63,100 @@ const Tabs = () => {
         component={HomeScreen}
         options={{
           tabBarIcon: ({ focused }) => (
-            <View style={{ alignItems: 'center', justifyContent: 'center', top: 10 }}>
+            <View style={{ alignItems: 'center', top: 5 }}>
               <Image
                 source={require('../assets/home.png')}
-                resizeMode="contain"
                 style={{
-                  width: 20,
-                  height: 20,
-                  tintColor: focused ? '#e32f45' : '#748c94'
+                  width: 24,
+                  height: 24,
+                  tintColor: focused ? '#4A626C' : '#8FA3A9'
                 }}
               />
-              <Text style={{ color: focused ? '#e32f45' : '#748c94', fontSize: 10 }}>HOME</Text>
+              <Text style={{ fontSize: 10, color: focused ? '#4A626C' : '#8FA3A9' }}>Home</Text>
             </View>
           )
         }}
       />
 
-      {/* SCHEMES */}
+      {/* Portfolio */}
       <Tab.Screen
-        name="Schemes"
-        component={Schemes}
-        options={{
-          tabBarIcon: ({ focused }) => (
-            <View style={{ alignItems: 'center', justifyContent: 'center', top: 10 }}>
-              <Image
-                source={require('../assets/Schemes.png')}
-                resizeMode="contain"
-                style={{
-                  width: 20,
-                  height: 20,
-                  tintColor: focused ? '#e32f45' : '#748c94'
-                }}
-              />
-              <Text style={{ color: focused ? '#e32f45' : '#748c94', fontSize: 10 }}>SCHEMES</Text>
-            </View>
-          )
-        }}
-      />
-
-      {/* PORTFOLIO */}
-      <Tab.Screen
-        name="Portfolio"
+        name="PortfolioScreen"
         component={PortfolioScreen}
         options={{
           tabBarIcon: ({ focused }) => (
+            <View style={{ alignItems: 'center', top: 2 }}>
+              <Image
+                source={require('../assets/residents.png')}
+                style={{
+                  width: 24,
+                  height: 24,
+                  tintColor: focused ? '#4A626C' : '#8FA3A9'
+                }}
+              />
+              <Text style={{ fontSize: 10, color: focused ? '#4A626C' : '#8FA3A9' }}>Portfolio</Text>
+            </View>
+          )
+        }}
+      />
+
+      {/* SHOP (CENTER FLOAT BUTTON) */}
+      <Tab.Screen
+        name="SHOP"
+        component={ShopScreen}
+        options={{
+          tabBarIcon: () => (
             <Image
-              source={require('../assets/portfolio.png')}
-              resizeMode="contain"
-              style={{
-                width: 28,
-                height: 28,
-                tintColor: '#fff'
-              }}
+              source={require('../assets/scanicon.png')}
+              style={{ width: 30, height: 30, tintColor: '#4A626C' }}
             />
           ),
           tabBarButton: (props) => <CustomTabBarButton {...props} />,
         }}
       />
-
-      {/* PROFILE */}
+      {/* SCHEMES */}
       <Tab.Screen
-        name="Profile"
-        component={ProfileScreen}
+        name="SCHEMES"
+        component={SchemesScreen}
         options={{
           tabBarIcon: ({ focused }) => (
-            <View style={{ alignItems: 'center', justifyContent: 'center', top: 10 }}>
+            <View style={{ alignItems: 'center', top: 5 }}>
               <Image
                 source={require('../assets/profile.png')}
-                resizeMode="contain"
                 style={{
-                  width: 20,
-                  height: 20,
-                  tintColor: focused ? '#e32f45' : '#748c94'
+                  width: 24,
+                  height: 24,
+                  tintColor: focused ? '#4A626C' : '#8FA3A9'
                 }}
               />
-              <Text style={{ color: focused ? '#e32f45' : '#748c94', fontSize: 10 }}>PROFILE</Text>
+              <Text style={{ fontSize: 10, color: focused ? '#4A626C' : '#8FA3A9' }}>SCHEMES</Text>
             </View>
           )
         }}
       />
 
-      {/* SHOP */}
+      {/* PROFILE*/}
       <Tab.Screen
-        name="Shop"
-        component={ShopScreen}
+        name="PROFILE"
+        component={ ProfileScreen}
         options={{
           tabBarIcon: ({ focused }) => (
-            <View style={{ alignItems: 'center', justifyContent: 'center', top: 10 }}>
+            <View style={{ alignItems: 'center', top: 5 }}>
               <Image
                 source={require('../assets/shop.png')}
-                resizeMode="contain"
                 style={{
-                  width: 20,
-                  height: 20,
-                  tintColor: focused ? '#e32f45' : '#748c94'
+                  width: 24,
+                  height: 24,
+                  tintColor: focused ? '#4A626C' : '#8FA3A9'
                 }}
               />
-              <Text style={{ color: focused ? '#e32f45' : '#748c94', fontSize: 10 }}>SHOP</Text>
+              <Text style={{ fontSize: 10, color: focused ? '#4A626C' : '#8FA3A9' }}>PROFILE</Text>
             </View>
           )
         }}
       />
+
     </Tab.Navigator>
   );
 };
-
-const styles = StyleSheet.create({
-  shadow: {
-    shadowColor: '#7F5DF0',
-    shadowOffset: {
-      width: 0,
-      height: 10,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.5,
-    elevation: 5,
-  }
-});
 
 export default Tabs;
